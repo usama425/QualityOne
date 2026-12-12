@@ -1,0 +1,71 @@
+{
+ "app": "quality_one",
+ "creation": "2026-12-12 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "quality_one",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "house",
+   "link_to": "QMS Inspection",
+   "title": "Inspection"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "chart-line",
+   "link_to": "QMS SPC",
+   "title": "SPC"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "triangle-alert",
+   "link_to": "QMS Nonconformance",
+   "title": "Nonconformance"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "clipboard-check",
+   "link_to": "QMS CAPA",
+   "title": "CAPA"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "truck",
+   "link_to": "QMS Suppliers",
+   "title": "Suppliers"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "gauge",
+   "link_to": "QMS Calibration",
+   "title": "Calibration"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "QMS Setup",
+   "title": "Setup"
+  }
+ ]
+}
