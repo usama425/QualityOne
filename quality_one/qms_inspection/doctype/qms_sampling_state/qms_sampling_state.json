@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "inspection_plan",
+  "item",
+  "supplier",
+  "cb_1",
+  "severity",
+  "consecutive_accepted",
+  "switching_score",
+  "rejected_on_tightened",
+  "recent_results",
+  "history_section",
+  "last_lot",
+  "last_change",
+  "log"
+ ],
+ "fields": [
+  {
+   "fieldname": "inspection_plan",
+   "fieldtype": "Link",
+   "label": "Inspection Plan",
+   "options": "QMS Inspection Plan",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Normal\nTightened\nReduced\nDiscontinued",
+   "default": "Normal",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "consecutive_accepted",
+   "fieldtype": "Int",
+   "label": "Consecutive Accepted"
+  },
+  {
+   "fieldname": "switching_score",
+   "fieldtype": "Int",
+   "label": "Switching Score"
+  },
+  {
+   "fieldname": "rejected_on_tightened",
+   "fieldtype": "Int",
+   "label": "Rejected On Tightened"
+  },
+  {
+   "fieldname": "recent_results",
+   "fieldtype": "Data",
+   "label": "Recent Results",
+   "description": "Latest lots, oldest first: A accepted, R rejected."
+  },
+  {
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "last_lot",
+   "fieldtype": "Link",
+   "label": "Last Lot",
+   "options": "QMS Inspection Lot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_change",
+   "fieldtype": "Date",
+   "label": "Last Change",
+   "read_only": 1
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Small Text",
+   "label": "Switching Log",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Inspection",
+ "name": "QMS Sampling State",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
