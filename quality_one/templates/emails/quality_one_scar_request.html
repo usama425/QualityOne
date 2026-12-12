@@ -1,0 +1,14 @@
+{% extends "templates/emails/quality_one_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Corrective action request {0}").format(doc.name) }}</h2>
+<p>{{ _("Dear {0},").format(doc.supplier_name or doc.supplier) }}</p>
+<p>{{ _("We found a quality problem with {0} you supplied and ask you to investigate it and tell us what you are doing about it.").format(doc.item_name or doc.item or _("goods")) }}</p>
+<div style="margin: 14px 0; padding: 10px 14px; background: #f8fafc; border-left: 3px solid #93c5fd;">{{ doc.problem_description or "" }}</div>
+{% if doc.review_comment and doc.response_round and doc.response_round > 1 %}
+<p><b>{{ _("About your last answer:") }}</b> {{ doc.review_comment }}</p>
+{% else %}{{ "" }}{% endif %}
+<p>{{ _("Please answer by {0}.").format(frappe.utils.formatdate(doc.response_due)) }}</p>
+{% set url = link %}
+{% set button = _("Answer the request") %}
+{% include "templates/emails/quality_one_button.html" %}
+{% endblock %}
