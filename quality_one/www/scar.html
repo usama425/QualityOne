@@ -1,0 +1,84 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="qo-web">
+	{% if reason %}
+	<div class="qo-card">
+		<h2>{{ _("Link not available") }}</h2>
+		<p>{{ reason }}</p>
+	</div>
+	{% else %}
+	<div class="qo-card">
+		<span class="qo-status">{{ _(scar.status) }}</span>
+		<h2 style="margin-top: 10px;">{{ title|e }}</h2>
+		<p class="qo-meta">{{ _("From {0}").format(brand|e) }} · {{ _("Issued {0}").format(frappe.utils.formatdate(scar.issued_on)) if scar.issued_on else "" }}</p>
+		<dl>
+			<dt>{{ _("Supplier") }}</dt><dd>{{ scar.supplier|e }}</dd>
+			<dt>{{ _("Item") }}</dt><dd>{{ scar.item|e }}</dd>
+			<dt>{{ _("Quantity affected") }}</dt><dd>{{ frappe.utils.flt(scar.qty_affected) }}</dd>
+			<dt>{{ _("Your batch / lot") }}</dt><dd>{{ scar.supplier_batch|e }}</dd>
+			<dt>{{ _("Answer by") }}</dt><dd>{{ frappe.utils.formatdate(scar.response_due) if scar.response_due else "" }}</dd>
+		</dl>
+		<h4>{{ _("What we found") }}</h4>
+		<div class="qo-note">{{ frappe.utils.strip_html(scar.problem)|e }}</div>
+		<h4>{{ _("What we need from you") }}</h4>
+		<div class="qo-note">{{ scar.requirements|e }}</div>
+	</div>
+	{% if scar.answered %}
+	<div class="qo-card">
+		<div class="qo-done">{{ _("Thank you, {0}. Your answer has been received and is being reviewed.").format(scar.responder_name|e) }}</div>
+	</div>
+	{% elif scar.open %}
+	<div class="qo-card">
+		{% if scar.review_comment %}<div class="qo-alert"><b>{{ _("Our review of your last answer:") }}</b> {{ scar.review_comment|e }}</div>{% else %}{{ "" }}{% endif %}
+		<form class="qo-scar-form">
+			<label>{{ _("Containment") }} *</label>
+			<textarea name="containment_response" placeholder="{{ _('Stock at your site and in transit: sorted, held, replaced?') }}"></textarea>
+			<label>{{ _("Root cause") }} *</label>
+			<textarea name="root_cause_response" placeholder="{{ _('Why it happened, and why it was not detected before shipping') }}"></textarea>
+			<label>{{ _("Corrective action") }} *</label>
+			<textarea name="corrective_action_response"></textarea>
+			<label>{{ _("Preventive action") }}</label>
+			<textarea name="preventive_action_response" placeholder="{{ _('How similar products and processes are protected') }}"></textarea>
+			<label>{{ _("Implemented on (or planned for)") }}</label>
+			<input type="date" name="implementation_date">
+			<label>{{ _("Your name") }} *</label>
+			<input type="text" name="responder_name">
+			<p class="qo-scar-error text-danger" style="display: none; margin-top: 10px;"></p>
+			<button class="btn btn-primary" type="submit" style="margin-top: 14px;">{{ _("Send answer") }}</button>
+		</form>
+	</div>
+	<script>
+	frappe.ready(function () {
+		const token = {{ token | tojson }};
+		const form = document.querySelector(".qo-scar-form");
+		const error = form.querySelector(".qo-scar-error");
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const data = {};
+			new FormData(form).forEach((v, k) => (data[k] = v));
+			frappe.call({
+				method: "quality_one.api.scar_respond",
+				type: "POST",
+				args: { token, data },
+				btn: form.querySelector("button"),
+				callback: (r) => {
+					if (!r.message.ok) {
+						error.textContent = r.message.message;
+						error.style.display = "";
+						return;
+					}
+					window.location.reload();
+				},
+			});
+		});
+	});
+	</script>
+	{% else %}
+	<div class="qo-card"><p>{{ _("No answer is needed right now.") }}</p></div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}

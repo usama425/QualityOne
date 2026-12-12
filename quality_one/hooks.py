@@ -73,3 +73,6 @@ ignore_links_on_delete = [
 	"QMS Nonconformance",
 	"QMS NCR Disposition",
 ]
+
+# The supplier answers corrective action requests here, through a link with a token
+website_route_rules = [{"from_route": "/scar/<token>", "to_route": "scar"}]
