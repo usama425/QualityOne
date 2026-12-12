@@ -1,0 +1,483 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:chart_name",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "chart_name",
+  "item",
+  "characteristic",
+  "chart_type",
+  "cb_1",
+  "is_active",
+  "stage",
+  "subgroup_size",
+  "raise_ncr",
+  "specs_section",
+  "has_lsl",
+  "lsl",
+  "has_usl",
+  "usl",
+  "cb_2",
+  "target",
+  "uom",
+  "limits_section",
+  "limits_frozen",
+  "baseline_subgroups",
+  "frozen_on",
+  "cb_3",
+  "center_line",
+  "ucl",
+  "lcl",
+  "cb_4",
+  "spread_center",
+  "spread_ucl",
+  "spread_lcl",
+  "rules_section",
+  "rule_1",
+  "rule_2",
+  "rule_3",
+  "rule_4",
+  "cb_5",
+  "rule_5",
+  "rule_6",
+  "rule_7",
+  "rule_8",
+  "capability_section",
+  "subgroup_count",
+  "process_mean",
+  "sigma_within",
+  "sigma_overall",
+  "cb_6",
+  "cp",
+  "cpk",
+  "pp",
+  "ppk",
+  "cb_7",
+  "expected_ppm",
+  "capability_status",
+  "open_signals",
+  "last_signal_on",
+  "chart_section",
+  "chart_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "chart_name",
+   "fieldtype": "Data",
+   "label": "Chart Name",
+   "reqd": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "characteristic",
+   "fieldtype": "Link",
+   "label": "Characteristic",
+   "options": "QMS Inspection Characteristic",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "chart_type",
+   "fieldtype": "Select",
+   "label": "Chart Type",
+   "options": "Xbar-R\nXbar-S\nI-MR\np",
+   "default": "Xbar-R",
+   "in_list_view": 1,
+   "description": "Xbar-R for subgroups of 2 to 10, Xbar-S for larger ones, I-MR for one value per lot, p for the fraction of defective units."
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "\nIncoming\nIn-Process\nFinal\nOutgoing",
+   "description": "Empty: readings from every stage."
+  },
+  {
+   "fieldname": "subgroup_size",
+   "fieldtype": "Int",
+   "label": "Subgroup Size",
+   "default": "5",
+   "description": "The first readings of each lot form one subgroup.",
+   "depends_on": "eval:['Xbar-R','Xbar-S'].includes(doc.chart_type)"
+  },
+  {
+   "fieldname": "raise_ncr",
+   "fieldtype": "Check",
+   "label": "Raise an NCR for Points beyond the Limits"
+  },
+  {
+   "fieldname": "specs_section",
+   "fieldtype": "Section Break",
+   "label": "Specification"
+  },
+  {
+   "fieldname": "has_lsl",
+   "fieldtype": "Check",
+   "label": "Has Lower Limit"
+  },
+  {
+   "fieldname": "lsl",
+   "fieldtype": "Float",
+   "label": "Lower Limit",
+   "precision": "4",
+   "depends_on": "eval:doc.has_lsl"
+  },
+  {
+   "fieldname": "has_usl",
+   "fieldtype": "Check",
+   "label": "Has Upper Limit"
+  },
+  {
+   "fieldname": "usl",
+   "fieldtype": "Float",
+   "label": "Upper Limit",
+   "precision": "4",
+   "depends_on": "eval:doc.has_usl"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target",
+   "fieldtype": "Float",
+   "label": "Target",
+   "precision": "4"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "limits_section",
+   "fieldtype": "Section Break",
+   "label": "Control Limits"
+  },
+  {
+   "fieldname": "limits_frozen",
+   "fieldtype": "Check",
+   "label": "Limits Frozen",
+   "description": "Frozen limits stay put while new points are judged against them. Unfreeze to recalculate from the latest baseline."
+  },
+  {
+   "fieldname": "baseline_subgroups",
+   "fieldtype": "Int",
+   "label": "Baseline Subgroups",
+   "default": "25",
+   "description": "How many of the latest subgroups set the limits while they are not frozen."
+  },
+  {
+   "fieldname": "frozen_on",
+   "fieldtype": "Date",
+   "label": "Frozen On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "center_line",
+   "fieldtype": "Float",
+   "label": "Center Line",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ucl",
+   "fieldtype": "Float",
+   "label": "UCL",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lcl",
+   "fieldtype": "Float",
+   "label": "LCL",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "spread_center",
+   "fieldtype": "Float",
+   "label": "Range / Spread Center",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spread_ucl",
+   "fieldtype": "Float",
+   "label": "Range / Spread UCL",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spread_lcl",
+   "fieldtype": "Float",
+   "label": "Range / Spread LCL",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Out-of-Control Rules",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "rule_1",
+   "fieldtype": "Check",
+   "label": "1: One Point beyond 3 Sigma",
+   "default": "1"
+  },
+  {
+   "fieldname": "rule_2",
+   "fieldtype": "Check",
+   "label": "2: Nine in a Row on One Side",
+   "default": "1"
+  },
+  {
+   "fieldname": "rule_3",
+   "fieldtype": "Check",
+   "label": "3: Six in a Row Rising or Falling",
+   "default": "1"
+  },
+  {
+   "fieldname": "rule_4",
+   "fieldtype": "Check",
+   "label": "4: Fourteen Alternating",
+   "default": "0"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rule_5",
+   "fieldtype": "Check",
+   "label": "5: Two of Three beyond 2 Sigma",
+   "default": "1"
+  },
+  {
+   "fieldname": "rule_6",
+   "fieldtype": "Check",
+   "label": "6: Four of Five beyond 1 Sigma",
+   "default": "1"
+  },
+  {
+   "fieldname": "rule_7",
+   "fieldtype": "Check",
+   "label": "7: Fifteen within 1 Sigma",
+   "default": "0"
+  },
+  {
+   "fieldname": "rule_8",
+   "fieldtype": "Check",
+   "label": "8: Eight beyond 1 Sigma",
+   "default": "0"
+  },
+  {
+   "fieldname": "capability_section",
+   "fieldtype": "Section Break",
+   "label": "Capability"
+  },
+  {
+   "fieldname": "subgroup_count",
+   "fieldtype": "Int",
+   "label": "Subgroups",
+   "read_only": 1
+  },
+  {
+   "fieldname": "process_mean",
+   "fieldtype": "Float",
+   "label": "Process Mean",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sigma_within",
+   "fieldtype": "Float",
+   "label": "Sigma Within",
+   "precision": "5",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sigma_overall",
+   "fieldtype": "Float",
+   "label": "Sigma Overall",
+   "precision": "5",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cp",
+   "fieldtype": "Float",
+   "label": "Cp",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpk",
+   "fieldtype": "Float",
+   "label": "Cpk",
+   "precision": "3",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pp",
+   "fieldtype": "Float",
+   "label": "Pp",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ppk",
+   "fieldtype": "Float",
+   "label": "Ppk",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_ppm",
+   "fieldtype": "Float",
+   "label": "Expected PPM out of Spec",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capability_status",
+   "fieldtype": "Select",
+   "label": "Capability Status",
+   "options": "\nCapable\nMarginal\nNot Capable",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "open_signals",
+   "fieldtype": "Int",
+   "label": "Open Signals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_signal_on",
+   "fieldtype": "Datetime",
+   "label": "Last Signal On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chart_section",
+   "fieldtype": "Section Break",
+   "label": "Charts"
+  },
+  {
+   "fieldname": "chart_html",
+   "fieldtype": "HTML",
+   "label": "Chart Html"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS SPC",
+ "name": "QMS SPC Chart",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "item,characteristic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
