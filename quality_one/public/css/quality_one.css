@@ -1,0 +1,44 @@
+/* QualityOne desk styles */
+.qo-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.qo-kpi { display: block; padding: 14px 16px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); text-decoration: none !important; }
+a.qo-kpi[href]:hover { border-color: var(--primary); }
+.qo-kpi-value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.qo-kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.qo-kpi.green .qo-kpi-value { color: var(--green-600); }
+.qo-kpi.orange .qo-kpi-value { color: var(--orange-600); }
+.qo-kpi.red .qo-kpi-value { color: var(--red-600); }
+.qo-kpi.blue .qo-kpi-value { color: var(--blue-600); }
+.qo-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.qo-panel h5 { margin: 0 0 10px; font-weight: 600; }
+.qo-table { width: 100%; font-size: 12.5px; }
+.qo-table th { color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+.qo-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.qo-table .num { text-align: right; white-space: nowrap; }
+.qo-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.qo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .qo-grid-2, .qo-grid-3 { grid-template-columns: 1fr; } }
+.qo-muted { color: var(--text-muted); }
+.qo-empty { color: var(--text-muted); padding: 18px; text-align: center; }
+.qo-pass { color: var(--green-600); font-weight: 600; }
+.qo-fail { color: var(--red-600); font-weight: 600; }
+.qo-plan td { padding: 3px 10px 3px 0; }
+.qo-plan th { padding: 3px 10px 3px 0; color: var(--text-muted); font-weight: 500; }
+/* inspection station */
+.qo-station-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.qo-station-head .qo-lot-title { font-size: 18px; font-weight: 700; }
+.qo-grid-wrap { overflow-x: auto; }
+.qo-readings { border-collapse: collapse; font-size: 13px; }
+.qo-readings th, .qo-readings td { border: 1px solid var(--border-color); padding: 4px 6px; text-align: center; }
+.qo-readings th { background: var(--subtle-fg); font-weight: 600; white-space: nowrap; }
+.qo-readings th .qo-spec { display: block; font-weight: 400; font-size: 11px; color: var(--text-muted); }
+.qo-readings td.sample { font-weight: 600; background: var(--subtle-fg); }
+.qo-readings input { width: 86px; border: 1px solid transparent; background: transparent; text-align: right; padding: 2px 4px; border-radius: 4px; }
+.qo-readings input:focus { border-color: var(--primary); outline: none; background: var(--control-bg); }
+.qo-readings select { border: none; background: transparent; }
+.qo-readings td.ok { background: var(--green-50, #f0fdf4); }
+.qo-readings td.bad { background: var(--red-50, #fef2f2); }
+.qo-readings td.bad input, .qo-readings td.bad select { color: var(--red-700, #b91c1c); font-weight: 600; }
+.qo-verdict { padding: 10px 14px; border-radius: 8px; font-weight: 600; margin: 10px 0; }
+.qo-verdict.accept { background: var(--green-50, #f0fdf4); color: var(--green-700, #15803d); }
+.qo-verdict.reject { background: var(--red-50, #fef2f2); color: var(--red-700, #b91c1c); }
+.qo-verdict.open { background: var(--subtle-fg); color: var(--text-muted); }
