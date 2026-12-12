@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "quality_one",
 		"logo": "/assets/quality_one/images/qualityone-logo.svg",
 		"title": "QualityOne",
-		"route": "/desk/qualityone",
+		"route": "/app/qualityone",
 		"has_permission": "quality_one.utils.roles.has_app_permission",
 	}
 ]

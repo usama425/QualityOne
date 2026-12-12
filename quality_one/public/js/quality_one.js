@@ -1,7 +1,7 @@
 frappe.provide("quality_one");
 
 // where the desk lives: /desk from Frappe v16, /app before
-quality_one.desk = "/desk";
+quality_one.desk = "/app";
 
 quality_one.COLORS = {
 	Pending: "orange",

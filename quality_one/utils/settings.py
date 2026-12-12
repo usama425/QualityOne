@@ -9,7 +9,7 @@ from frappe.utils import cint, flt, get_url, getdate, nowdate
 SETTINGS = "QualityOne Settings"
 
 # Where the desk lives: /desk from Frappe v16, /app before
-DESK = "/desk"
+DESK = "/app"
 
 
 def today():
