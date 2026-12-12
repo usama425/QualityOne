@@ -1,0 +1,297 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:plan_name",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "item",
+  "item_name",
+  "stage",
+  "cb_1",
+  "is_active",
+  "revision",
+  "operation",
+  "supplier",
+  "sampling_section",
+  "sampling_method",
+  "inspection_level",
+  "use_switching_rules",
+  "cb_2",
+  "aql_major",
+  "aql_minor",
+  "fixed_sample_size",
+  "sample_percent",
+  "acceptance_number",
+  "control_section",
+  "hold_until_accepted",
+  "block_delivery",
+  "cb_3",
+  "instructions_file",
+  "notes",
+  "characteristics_section",
+  "characteristics",
+  "oc_section",
+  "oc_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "fetch_from": "item.item_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "Incoming\nIn-Process\nFinal\nOutgoing",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Data",
+   "label": "Revision",
+   "default": "A"
+  },
+  {
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "label": "Operation",
+   "options": "Operation",
+   "description": "Empty: every job card of the item.",
+   "depends_on": "eval:doc.stage=='In-Process'"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "description": "Empty: every supplier. A plan for one supplier wins over the general one.",
+   "depends_on": "eval:doc.stage=='Incoming'"
+  },
+  {
+   "fieldname": "sampling_section",
+   "fieldtype": "Section Break",
+   "label": "Sampling"
+  },
+  {
+   "fieldname": "sampling_method",
+   "fieldtype": "Select",
+   "label": "Sampling Method",
+   "options": "AQL\nFixed Sample\nPercentage\n100% Inspection",
+   "default": "AQL",
+   "description": "AQL follows ISO 2859-1 single sampling with the switching rules."
+  },
+  {
+   "fieldname": "inspection_level",
+   "fieldtype": "Select",
+   "label": "Inspection Level",
+   "options": "S-1\nS-2\nS-3\nS-4\nI\nII\nIII",
+   "default": "II",
+   "depends_on": "eval:doc.sampling_method=='AQL'"
+  },
+  {
+   "fieldname": "use_switching_rules",
+   "fieldtype": "Check",
+   "label": "Use Switching Rules",
+   "default": "1",
+   "description": "Moves between normal, tightened and reduced inspection from the history of lots, for each supplier.",
+   "depends_on": "eval:doc.sampling_method=='AQL'"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aql_major",
+   "fieldtype": "Select",
+   "label": "AQL for Major Defects",
+   "options": "0.010\n0.015\n0.025\n0.040\n0.065\n0.10\n0.15\n0.25\n0.40\n0.65\n1.0\n1.5\n2.5\n4.0\n6.5\n10\n15\n25\n40\n65\n100\n150\n250\n400\n650\n1000",
+   "default": "1.0",
+   "description": "Critical defects always have zero acceptance.",
+   "depends_on": "eval:doc.sampling_method=='AQL'"
+  },
+  {
+   "fieldname": "aql_minor",
+   "fieldtype": "Select",
+   "label": "AQL for Minor Defects",
+   "options": "0.010\n0.015\n0.025\n0.040\n0.065\n0.10\n0.15\n0.25\n0.40\n0.65\n1.0\n1.5\n2.5\n4.0\n6.5\n10\n15\n25\n40\n65\n100\n150\n250\n400\n650\n1000",
+   "default": "2.5",
+   "depends_on": "eval:doc.sampling_method=='AQL'"
+  },
+  {
+   "fieldname": "fixed_sample_size",
+   "fieldtype": "Int",
+   "label": "Units to Inspect",
+   "depends_on": "eval:doc.sampling_method=='Fixed Sample'"
+  },
+  {
+   "fieldname": "sample_percent",
+   "fieldtype": "Percent",
+   "label": "Inspect (% of the lot)",
+   "depends_on": "eval:doc.sampling_method=='Percentage'"
+  },
+  {
+   "fieldname": "acceptance_number",
+   "fieldtype": "Int",
+   "label": "Acceptance Number",
+   "description": "Defective units allowed for major and minor defects.",
+   "depends_on": "eval:['Fixed Sample','Percentage'].includes(doc.sampling_method)"
+  },
+  {
+   "fieldname": "control_section",
+   "fieldtype": "Section Break",
+   "label": "Stock Control"
+  },
+  {
+   "fieldname": "hold_until_accepted",
+   "fieldtype": "Check",
+   "label": "Hold Stock until the Lot Is Accepted",
+   "default": "1",
+   "description": "Puts the received or produced batch on a quality hold until the lot is accepted.",
+   "depends_on": "eval:['Incoming','Final'].includes(doc.stage)"
+  },
+  {
+   "fieldname": "block_delivery",
+   "fieldtype": "Check",
+   "label": "Block Delivery until Accepted",
+   "depends_on": "eval:doc.stage=='Outgoing'"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "instructions_file",
+   "fieldtype": "Attach",
+   "label": "Work Instruction"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "characteristics_section",
+   "fieldtype": "Section Break",
+   "label": "Characteristics"
+  },
+  {
+   "fieldname": "characteristics",
+   "fieldtype": "Table",
+   "label": "Characteristics",
+   "options": "QMS Inspection Plan Characteristic",
+   "reqd": 1
+  },
+  {
+   "fieldname": "oc_section",
+   "fieldtype": "Section Break",
+   "label": "Sampling Plan Preview",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "oc_html",
+   "fieldtype": "HTML",
+   "label": "Oc Html"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Setup",
+ "name": "QMS Inspection Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "item,stage",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

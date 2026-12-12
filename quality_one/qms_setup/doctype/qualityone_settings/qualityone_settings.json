@@ -1,0 +1,365 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "brand_name",
+  "company",
+  "cb_1",
+  "ppm_target",
+  "warehouses_section",
+  "rejected_warehouse",
+  "scrap_warehouse",
+  "cb_2",
+  "rework_warehouse",
+  "submit_stock_entries",
+  "inspection_tab",
+  "lots_section",
+  "lots_on_purchase_receipt",
+  "lots_on_job_card",
+  "cb_3",
+  "lots_on_manufacture",
+  "lots_on_delivery_note",
+  "sampling_section",
+  "allow_reduced_inspection",
+  "discontinue_after",
+  "cb_4",
+  "block_overdue_gauges",
+  "auto_ncr",
+  "holds_section",
+  "enforce_holds",
+  "cb_5",
+  "enforce_approved_suppliers",
+  "ncr_tab",
+  "ncr_section",
+  "minor_needs_mrb",
+  "repeat_threshold",
+  "cb_6",
+  "capa_on_critical",
+  "repeat_window_days",
+  "capa_section",
+  "effectiveness_days",
+  "cb_7",
+  "complaint_response_days",
+  "scar_response_days",
+  "calibration_tab",
+  "calibration_warning_days",
+  "default_baseline",
+  "cb_8",
+  "fmea_rpn_threshold",
+  "fmea_severity_threshold"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "default": "QualityOne",
+   "description": "Shown on supplier pages, emails and certificates."
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "description": "Company for disposition stock entries, returns and costs."
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ppm_target",
+   "fieldtype": "Float",
+   "label": "Supplier PPM Target",
+   "default": "500",
+   "description": "Parts per million rejected that still scores full marks on the supplier scorecard."
+  },
+  {
+   "fieldname": "warehouses_section",
+   "fieldtype": "Section Break",
+   "label": "Disposition Warehouses"
+  },
+  {
+   "fieldname": "rejected_warehouse",
+   "fieldtype": "Link",
+   "label": "Rejected Warehouse",
+   "options": "Warehouse",
+   "description": "Rejected stock waiting to go back to the supplier is moved here."
+  },
+  {
+   "fieldname": "scrap_warehouse",
+   "fieldtype": "Link",
+   "label": "Scrap Warehouse",
+   "options": "Warehouse",
+   "description": "Scrapped stock is moved here. Empty: scrap is written off with a Material Issue."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rework_warehouse",
+   "fieldtype": "Link",
+   "label": "Rework Warehouse",
+   "options": "Warehouse",
+   "description": "Stock sent for rework is moved here."
+  },
+  {
+   "fieldname": "submit_stock_entries",
+   "fieldtype": "Check",
+   "label": "Submit Disposition Stock Entries",
+   "description": "Off: stock entries and returns made by dispositions stay as drafts for the stores team to check and submit."
+  },
+  {
+   "fieldname": "inspection_tab",
+   "fieldtype": "Tab Break",
+   "label": "Inspection"
+  },
+  {
+   "fieldname": "lots_section",
+   "fieldtype": "Section Break",
+   "label": "Create Inspection Lots Automatically"
+  },
+  {
+   "fieldname": "lots_on_purchase_receipt",
+   "fieldtype": "Check",
+   "label": "From Purchase Receipts (Incoming)",
+   "default": "1"
+  },
+  {
+   "fieldname": "lots_on_job_card",
+   "fieldtype": "Check",
+   "label": "From Job Cards (In-Process)",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lots_on_manufacture",
+   "fieldtype": "Check",
+   "label": "From Manufacture Stock Entries (Final)",
+   "default": "1"
+  },
+  {
+   "fieldname": "lots_on_delivery_note",
+   "fieldtype": "Check",
+   "label": "From Delivery Notes (Outgoing)",
+   "default": "1"
+  },
+  {
+   "fieldname": "sampling_section",
+   "fieldtype": "Section Break",
+   "label": "Sampling"
+  },
+  {
+   "fieldname": "allow_reduced_inspection",
+   "fieldtype": "Check",
+   "label": "Allow Reduced Inspection",
+   "description": "ISO 2859-1 lets the responsible authority approve reduced inspection after a run of good lots. Off keeps lots at normal or tightened."
+  },
+  {
+   "fieldname": "discontinue_after",
+   "fieldtype": "Int",
+   "label": "Suspend a Supplier after Rejected Lots on Tightened",
+   "default": "5",
+   "description": "0 never suspends."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "block_overdue_gauges",
+   "fieldtype": "Check",
+   "label": "Refuse Readings from Gauges Due for Calibration",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_ncr",
+   "fieldtype": "Check",
+   "label": "Raise a Nonconformance for Every Rejected Lot",
+   "default": "1"
+  },
+  {
+   "fieldname": "holds_section",
+   "fieldtype": "Section Break",
+   "label": "Quality Holds"
+  },
+  {
+   "fieldname": "enforce_holds",
+   "fieldtype": "Check",
+   "label": "Block Stock Movements of Held Stock",
+   "default": "1",
+   "description": "Stock Entries, Delivery Notes and Sales Invoices that take held stock out of its warehouse are refused."
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enforce_approved_suppliers",
+   "fieldtype": "Check",
+   "label": "Check the Approved Supplier List on Purchase Orders",
+   "default": "1",
+   "description": "Suspended and disqualified suppliers are refused. Items marked Approved Supplier Required also need an approval."
+  },
+  {
+   "fieldname": "ncr_tab",
+   "fieldtype": "Tab Break",
+   "label": "NCR and CAPA"
+  },
+  {
+   "fieldname": "ncr_section",
+   "fieldtype": "Section Break",
+   "label": "Nonconformances"
+  },
+  {
+   "fieldname": "minor_needs_mrb",
+   "fieldtype": "Check",
+   "label": "Minor NCRs Need MRB Approval Too",
+   "description": "Dispositions of critical and major nonconformances always need a QMS Manager to approve them."
+  },
+  {
+   "fieldname": "repeat_threshold",
+   "fieldtype": "Int",
+   "label": "Suggest a CAPA after Repeat NCRs",
+   "default": "3",
+   "description": "The same item and defect within the window."
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "capa_on_critical",
+   "fieldtype": "Check",
+   "label": "Open a CAPA for Every Critical NCR",
+   "default": "1"
+  },
+  {
+   "fieldname": "repeat_window_days",
+   "fieldtype": "Int",
+   "label": "Repeat Window (days)",
+   "default": "90"
+  },
+  {
+   "fieldname": "capa_section",
+   "fieldtype": "Section Break",
+   "label": "CAPA"
+  },
+  {
+   "fieldname": "effectiveness_days",
+   "fieldtype": "Int",
+   "label": "Check Effectiveness after (days)",
+   "default": "90"
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "complaint_response_days",
+   "fieldtype": "Int",
+   "label": "Answer Complaints within (days)",
+   "default": "5"
+  },
+  {
+   "fieldname": "scar_response_days",
+   "fieldtype": "Int",
+   "label": "Suppliers Answer SCARs within (days)",
+   "default": "14"
+  },
+  {
+   "fieldname": "calibration_tab",
+   "fieldtype": "Tab Break",
+   "label": "Calibration and SPC"
+  },
+  {
+   "fieldname": "calibration_warning_days",
+   "fieldtype": "Int",
+   "label": "Warn before Calibration Is Due (days)",
+   "default": "14"
+  },
+  {
+   "fieldname": "default_baseline",
+   "fieldtype": "Int",
+   "label": "Subgroups Used for Control Limits",
+   "default": "25"
+  },
+  {
+   "fieldname": "cb_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fmea_rpn_threshold",
+   "fieldtype": "Int",
+   "label": "FMEA Action Threshold (RPN)",
+   "default": "100"
+  },
+  {
+   "fieldname": "fmea_severity_threshold",
+   "fieldtype": "Int",
+   "label": "FMEA Action Threshold (Severity)",
+   "default": "9"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Setup",
+ "name": "QualityOne Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

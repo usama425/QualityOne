@@ -110,6 +110,17 @@ def normal_plan(letter: str, aql) -> tuple[str, int, int]:
 	raise ValueError(f"No plan for {letter} at AQL {aql}")
 
 
+def tighter_acceptance(letter: str, aql) -> int:
+	"""The acceptance number at the same sample size one AQL step tighter (for the switching score):
+	the cell to the left on the same row, where an arrow counts as zero acceptance."""
+	i = LETTERS.index(letter)
+	j = AQLS.index(normalise_aql(aql)) - 1
+	if j < 0:
+		return 0
+	cell = _normal_cell(i, j)
+	return cell if isinstance(cell, int) else 0
+
+
 def tighter_aql(aql) -> str | None:
 	j = AQLS.index(normalise_aql(aql))
 	return AQLS[j - 1] if j > 0 else None
