@@ -1,0 +1,9 @@
+{% extends "templates/emails/quality_one_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Your complaint {0}").format(doc.customer_reference or doc.name) }}</h2>
+<p>{{ _("Dear {0},").format(doc.customer_name or doc.customer) }}</p>
+<p>{{ _("Thank you for telling us about the problem with {0}. Here is what we found and what we are doing about it.").format(doc.item_name or doc.item or _("your order")) }}</p>
+<div style="margin: 14px 0;">{{ doc.response or "" }}</div>
+{% if doc.capa %}<p style="font-size: 13px; color: #4b5563;">{{ _("Our 8D report is attached.") }}</p>{% else %}{{ "" }}{% endif %}
+<p style="font-size: 13px; color: #4b5563;">{{ _("Our reference: {0}").format(doc.name) }}</p>
+{% endblock %}
