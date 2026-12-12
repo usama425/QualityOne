@@ -20,6 +20,14 @@ frappe.ui.form.on("QMS Calibration", {
 		}
 	},
 	gauge(frm) {
-		if (frm.doc.gauge && !(frm.doc.points || []).length) frm.save();
+		if (!frm.doc.gauge || (frm.doc.points || []).length) return;
+		frappe.db.get_value("QMS Gauge", frm.doc.gauge, ["reference_points", "tolerance"]).then((r) => {
+			const g = r.message || {};
+			(g.reference_points || "")
+				.split(/[\s,]+/)
+				.filter(Boolean)
+				.forEach((v) => frm.add_child("points", { reference_value: flt(v), tolerance: g.tolerance }));
+			frm.refresh_field("points");
+		});
 	},
 });

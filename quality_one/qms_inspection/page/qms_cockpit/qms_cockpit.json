@@ -1,0 +1,36 @@
+{
+ "content": null,
+ "creation": "2026-12-12 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "dashboard",
+ "idx": 0,
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Inspection",
+ "name": "qms-cockpit",
+ "owner": "Administrator",
+ "page_name": "qms-cockpit",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "QMS Manager"
+  },
+  {
+   "role": "QMS Engineer"
+  },
+  {
+   "role": "QMS Inspector"
+  },
+  {
+   "role": "QMS Auditor"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Quality Cockpit"
+}

@@ -76,3 +76,8 @@ ignore_links_on_delete = [
 
 # The supplier answers corrective action requests here, through a link with a token
 website_route_rules = [{"from_route": "/scar/<token>", "to_route": "scar"}]
+
+scheduler_events = {
+	# gauge status, supplier scorecards, CAPA, complaint, SCAR and calibration reminders
+	"daily": ["quality_one.tasks.daily"],
+}
