@@ -1,0 +1,559 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "stage",
+  "inspection_plan",
+  "item",
+  "item_name",
+  "batch_no",
+  "cb_1",
+  "status",
+  "lot_qty",
+  "uom",
+  "warehouse",
+  "inspection_date",
+  "inspector",
+  "source_section",
+  "supplier",
+  "customer",
+  "work_order",
+  "operation",
+  "cb_2",
+  "reference_doctype",
+  "reference_name",
+  "reference_row",
+  "reinspection_of",
+  "sampling_section",
+  "sampling_method",
+  "severity",
+  "inspection_level",
+  "code_letter",
+  "sample_size",
+  "cb_3",
+  "plan_html",
+  "critical_n",
+  "critical_ac",
+  "critical_re",
+  "major_n",
+  "major_ac",
+  "major_re",
+  "minor_n",
+  "minor_ac",
+  "minor_re",
+  "findings_section",
+  "critical_defectives",
+  "major_defectives",
+  "minor_defectives",
+  "cb_4",
+  "fixed_failures",
+  "decision",
+  "decision_reason",
+  "results_section",
+  "results",
+  "readings_section",
+  "readings",
+  "outcome_section",
+  "quality_hold",
+  "nonconformance",
+  "cb_5",
+  "sampling_state",
+  "switch_note",
+  "remarks",
+  "state_snapshot",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "QIL-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "QIL-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "Incoming\nIn-Process\nFinal\nOutgoing",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "inspection_plan",
+   "fieldtype": "Link",
+   "label": "Inspection Plan",
+   "options": "QMS Inspection Plan",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "fetch_from": "item.item_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nIn Progress\nAccepted\nRejected\nCancelled",
+   "default": "Pending",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lot_qty",
+   "fieldtype": "Float",
+   "label": "Lot Size",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "label": "Operation",
+   "options": "Operation"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Source Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Document",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "reference_row",
+   "fieldtype": "Data",
+   "label": "Reference Row",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reinspection_of",
+   "fieldtype": "Link",
+   "label": "Reinspection for",
+   "options": "QMS Nonconformance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sampling_section",
+   "fieldtype": "Section Break",
+   "label": "Sampling"
+  },
+  {
+   "fieldname": "sampling_method",
+   "fieldtype": "Data",
+   "label": "Sampling Method",
+   "read_only": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Normal\nTightened\nReduced",
+   "default": "Normal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inspection_level",
+   "fieldtype": "Data",
+   "label": "Inspection Level",
+   "read_only": 1
+  },
+  {
+   "fieldname": "code_letter",
+   "fieldtype": "Data",
+   "label": "Code Letter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Units to Inspect",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan_html",
+   "fieldtype": "HTML",
+   "label": "Plan Html"
+  },
+  {
+   "fieldname": "critical_n",
+   "fieldtype": "Int",
+   "label": "Critical N",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "critical_ac",
+   "fieldtype": "Int",
+   "label": "Critical Ac",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "critical_re",
+   "fieldtype": "Int",
+   "label": "Critical Re",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "major_n",
+   "fieldtype": "Int",
+   "label": "Major N",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "major_ac",
+   "fieldtype": "Int",
+   "label": "Major Ac",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "major_re",
+   "fieldtype": "Int",
+   "label": "Major Re",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "minor_n",
+   "fieldtype": "Int",
+   "label": "Minor N",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "minor_ac",
+   "fieldtype": "Int",
+   "label": "Minor Ac",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "minor_re",
+   "fieldtype": "Int",
+   "label": "Minor Re",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "findings_section",
+   "fieldtype": "Section Break",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "critical_defectives",
+   "fieldtype": "Int",
+   "label": "Critical Defectives",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "major_defectives",
+   "fieldtype": "Int",
+   "label": "Major Defectives",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "minor_defectives",
+   "fieldtype": "Int",
+   "label": "Minor Defectives",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fixed_failures",
+   "fieldtype": "Int",
+   "label": "Failed Fixed-Sample Checks",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "\nAccept\nReject",
+   "read_only": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "decision_reason",
+   "fieldtype": "Small Text",
+   "label": "Decision Reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "results_section",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Table",
+   "label": "Results",
+   "options": "QMS Inspection Result"
+  },
+  {
+   "fieldname": "readings_section",
+   "fieldtype": "Section Break",
+   "label": "Readings",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings",
+   "options": "QMS Inspection Reading"
+  },
+  {
+   "fieldname": "outcome_section",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "quality_hold",
+   "fieldtype": "Link",
+   "label": "Quality Hold",
+   "options": "QMS Quality Hold",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "nonconformance",
+   "fieldtype": "Link",
+   "label": "Nonconformance",
+   "options": "QMS Nonconformance",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sampling_state",
+   "fieldtype": "Link",
+   "label": "Sampling State",
+   "options": "QMS Sampling State",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "switch_note",
+   "fieldtype": "Data",
+   "label": "Switching",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "state_snapshot",
+   "fieldtype": "Long Text",
+   "label": "State Snapshot",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "QMS Inspection Lot",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Inspection",
+ "name": "QMS Inspection Lot",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "item,batch_no,stage,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_name",
+ "track_changes": 1
+}
