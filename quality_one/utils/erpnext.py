@@ -160,6 +160,16 @@ def update_reference_status(lot) -> None:
 	set_status(lot.reference_doctype, lot.reference_name, status)
 
 
+def allow_cancel(doc) -> None:
+	"""Decided lots stay as records of what was inspected; they must not stop the source document from
+	being cancelled (Frappe checks links after on_cancel, where ERPNext sets its own list)."""
+	ignored = list(doc.get("ignore_linked_doctypes") or [])
+	for doctype in ("QMS Inspection Lot", "QMS Quality Hold"):
+		if doctype not in ignored:
+			ignored.append(doctype)
+	doc.ignore_linked_doctypes = tuple(ignored)
+
+
 def announce(count: int) -> None:
 	if count:
 		frappe.msgprint(_("{0} inspection lot(s) created.").format(count), alert=True, indicator="blue")
@@ -204,6 +214,7 @@ def on_purchase_receipt_submit(doc, method=None):
 
 
 def on_purchase_receipt_cancel(doc, method=None):
+	allow_cancel(doc)
 	if doc.is_return and doc.get("qms_nonconformance"):
 		from quality_one.utils.nonconformance import disposition_document_changed
 
@@ -248,6 +259,7 @@ def on_stock_entry_submit(doc, method=None):
 
 
 def on_stock_entry_cancel(doc, method=None):
+	allow_cancel(doc)
 	if doc.get("qms_nonconformance"):
 		from quality_one.utils.nonconformance import disposition_document_changed
 
@@ -276,6 +288,7 @@ def on_job_card_submit(doc, method=None):
 
 
 def on_job_card_cancel(doc, method=None):
+	allow_cancel(doc)
 	delete_draft_lots("Job Card", doc.name)
 
 
@@ -367,6 +380,7 @@ def before_delivery_note_submit(doc, method=None):
 
 
 def on_delivery_note_cancel(doc, method=None):
+	allow_cancel(doc)
 	delete_draft_lots("Delivery Note", doc.name)
 
 
