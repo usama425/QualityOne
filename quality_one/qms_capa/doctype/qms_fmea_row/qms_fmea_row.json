@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "process_step",
+  "failure_mode",
+  "effect",
+  "severity",
+  "cause",
+  "occurrence",
+  "prevention_controls",
+  "detection_controls",
+  "detection",
+  "rpn",
+  "priority",
+  "characteristic",
+  "recommended_action",
+  "action_owner",
+  "target_date",
+  "action_taken",
+  "new_severity",
+  "new_occurrence",
+  "new_detection",
+  "new_rpn"
+ ],
+ "fields": [
+  {
+   "fieldname": "process_step",
+   "fieldtype": "Data",
+   "label": "Process Step",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "failure_mode",
+   "fieldtype": "Data",
+   "label": "Failure Mode",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Small Text",
+   "label": "Effect"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Int",
+   "label": "Severity",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "1-10"
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Small Text",
+   "label": "Cause"
+  },
+  {
+   "fieldname": "occurrence",
+   "fieldtype": "Int",
+   "label": "Occurrence",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "1-10"
+  },
+  {
+   "fieldname": "prevention_controls",
+   "fieldtype": "Small Text",
+   "label": "Prevention Controls"
+  },
+  {
+   "fieldname": "detection_controls",
+   "fieldtype": "Small Text",
+   "label": "Detection Controls"
+  },
+  {
+   "fieldname": "detection",
+   "fieldtype": "Int",
+   "label": "Detection",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "1-10"
+  },
+  {
+   "fieldname": "rpn",
+   "fieldtype": "Int",
+   "label": "RPN",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "\nHigh\nMedium\nLow",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "characteristic",
+   "fieldtype": "Link",
+   "label": "Characteristic",
+   "options": "QMS Inspection Characteristic"
+  },
+  {
+   "fieldname": "recommended_action",
+   "fieldtype": "Small Text",
+   "label": "Recommended Action"
+  },
+  {
+   "fieldname": "action_owner",
+   "fieldtype": "Link",
+   "label": "Action Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date"
+  },
+  {
+   "fieldname": "action_taken",
+   "fieldtype": "Small Text",
+   "label": "Action Taken"
+  },
+  {
+   "fieldname": "new_severity",
+   "fieldtype": "Int",
+   "label": "New Severity"
+  },
+  {
+   "fieldname": "new_occurrence",
+   "fieldtype": "Int",
+   "label": "New Occurrence"
+  },
+  {
+   "fieldname": "new_detection",
+   "fieldtype": "Int",
+   "label": "New Detection"
+  },
+  {
+   "fieldname": "new_rpn",
+   "fieldtype": "Int",
+   "label": "New RPN",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS CAPA",
+ "name": "QMS FMEA Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
