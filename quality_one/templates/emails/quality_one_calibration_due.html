@@ -1,0 +1,21 @@
+{% extends "templates/emails/quality_one_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Gauges to calibrate") }}</h2>
+<p>{{ _("These gauges are due, overdue or failed their last calibration. Overdue and failed gauges cannot be used for inspection.") }}</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+	<tr>
+		<th style="text-align: left; padding: 6px; border-bottom: 1px solid #e5e7eb;">{{ _("Gauge") }}</th>
+		<th style="text-align: left; padding: 6px; border-bottom: 1px solid #e5e7eb;">{{ _("Location") }}</th>
+		<th style="text-align: left; padding: 6px; border-bottom: 1px solid #e5e7eb;">{{ _("Status") }}</th>
+		<th style="text-align: left; padding: 6px; border-bottom: 1px solid #e5e7eb;">{{ _("Due") }}</th>
+	</tr>
+	{% for g in rows %}
+	<tr>
+		<td style="padding: 6px; border-bottom: 1px solid #f3f4f6;"><a href="{{ link }}/{{ g.name }}">{{ g.name }}</a> {{ g.gauge_name }}</td>
+		<td style="padding: 6px; border-bottom: 1px solid #f3f4f6;">{{ g.location or "" }}</td>
+		<td style="padding: 6px; border-bottom: 1px solid #f3f4f6;">{{ _(g.calibration_status) }}</td>
+		<td style="padding: 6px; border-bottom: 1px solid #f3f4f6;">{{ frappe.utils.formatdate(g.next_due) if g.next_due else "—" }}</td>
+	</tr>
+	{% endfor %}
+</table>
+{% endblock %}
