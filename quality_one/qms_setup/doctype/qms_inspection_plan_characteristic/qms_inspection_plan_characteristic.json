@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "characteristic",
+  "characteristic_type",
+  "defect_class",
+  "nominal",
+  "has_lsl",
+  "lsl",
+  "has_usl",
+  "usl",
+  "uom",
+  "sampling",
+  "sample_size",
+  "spc",
+  "gauge_type",
+  "instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "characteristic",
+   "fieldtype": "Link",
+   "label": "Characteristic",
+   "options": "QMS Inspection Characteristic",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "characteristic_type",
+   "fieldtype": "Data",
+   "label": "Type",
+   "fetch_from": "characteristic.characteristic_type",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "defect_class",
+   "fieldtype": "Select",
+   "label": "Class",
+   "options": "Critical\nMajor\nMinor",
+   "default": "Major",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "nominal",
+   "fieldtype": "Float",
+   "label": "Nominal",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.characteristic_type!='Attribute'"
+  },
+  {
+   "fieldname": "has_lsl",
+   "fieldtype": "Check",
+   "label": "Has Lower Limit",
+   "depends_on": "eval:doc.characteristic_type!='Attribute'"
+  },
+  {
+   "fieldname": "lsl",
+   "fieldtype": "Float",
+   "label": "Lower Limit",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.has_lsl"
+  },
+  {
+   "fieldname": "has_usl",
+   "fieldtype": "Check",
+   "label": "Has Upper Limit",
+   "depends_on": "eval:doc.characteristic_type!='Attribute'"
+  },
+  {
+   "fieldname": "usl",
+   "fieldtype": "Float",
+   "label": "Upper Limit",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.has_usl"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "fetch_from": "characteristic.uom",
+   "fetch_if_empty": 1,
+   "read_only": 0
+  },
+  {
+   "fieldname": "sampling",
+   "fieldtype": "Select",
+   "label": "Sampling",
+   "options": "Lot Plan\nFixed",
+   "default": "Lot Plan",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Lot Plan: the units of the AQL plan. Fixed: a set number of units every lot, e.g. 5 for an SPC subgroup; every one must conform."
+  },
+  {
+   "fieldname": "sample_size",
+   "fieldtype": "Int",
+   "label": "Sample Size",
+   "depends_on": "eval:doc.sampling=='Fixed'",
+   "mandatory_depends_on": "eval:doc.sampling=='Fixed'"
+  },
+  {
+   "fieldname": "spc",
+   "fieldtype": "Check",
+   "label": "Plot on SPC Charts",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "gauge_type",
+   "fieldtype": "Data",
+   "label": "Gauge Type",
+   "fetch_from": "characteristic.gauge_type",
+   "fetch_if_empty": 1,
+   "read_only": 0
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Setup",
+ "name": "QMS Inspection Plan Characteristic",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

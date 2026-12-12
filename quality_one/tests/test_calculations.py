@@ -81,6 +81,9 @@ class TestNormalPlans(unittest.TestCase):
 			sampling.normalise_aql("0.3")
 		self.assertEqual(sampling.tighter_aql("1.0"), "0.65")
 		self.assertIsNone(sampling.tighter_aql("0.010"))
+		# J at 2.5 accepts 5; one step tighter (1.5) the same row accepts 3
+		self.assertEqual(sampling.tighter_acceptance("J", "2.5"), 3)
+		self.assertEqual(sampling.tighter_acceptance("K", "0.15"), 0)
 
 	def test_fixed_and_percentage(self):
 		self.assertEqual(sampling.fixed_plan(100, 13)["sample_size"], 13)
