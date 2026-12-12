@@ -1,0 +1,327 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:gauge_id",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "gauge_id",
+  "gauge_name",
+  "gauge_type",
+  "cb_1",
+  "lifecycle",
+  "calibration_status",
+  "custodian",
+  "location",
+  "details_section",
+  "serial_no",
+  "manufacturer",
+  "model",
+  "cb_2",
+  "range_min",
+  "range_max",
+  "resolution",
+  "uom",
+  "calibration_section",
+  "calibration_interval_days",
+  "provider",
+  "supplier",
+  "cb_3",
+  "last_calibrated",
+  "next_due",
+  "last_result",
+  "last_calibration",
+  "points_section",
+  "reference_points",
+  "cb_4",
+  "tolerance",
+  "msa_section",
+  "last_grr_pct",
+  "cb_5",
+  "last_study"
+ ],
+ "fields": [
+  {
+   "fieldname": "gauge_id",
+   "fieldtype": "Data",
+   "label": "Gauge ID",
+   "reqd": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gauge_name",
+   "fieldtype": "Data",
+   "label": "Gauge Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "gauge_type",
+   "fieldtype": "Select",
+   "label": "Gauge Type",
+   "options": "Caliper\nMicrometer\nHeight Gauge\nDial Indicator\nPin Gauge\nThread Gauge\nGo/No-Go Gauge\nCMM\nTorque Wrench\nPressure Gauge\nScale\nThermometer\nMultimeter\nOther",
+   "default": "Caliper",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lifecycle",
+   "fieldtype": "Select",
+   "label": "Lifecycle",
+   "options": "Active\nOut of Service\nLost\nRetired",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "calibration_status",
+   "fieldtype": "Select",
+   "label": "Calibration Status",
+   "options": "Calibrated\nDue Soon\nOverdue\nFailed\nNot Calibrated",
+   "default": "Not Calibrated",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "custodian",
+   "fieldtype": "Link",
+   "label": "Custodian",
+   "options": "User"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "label": "Serial No"
+  },
+  {
+   "fieldname": "manufacturer",
+   "fieldtype": "Data",
+   "label": "Manufacturer"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "range_min",
+   "fieldtype": "Float",
+   "label": "Range From",
+   "precision": "4"
+  },
+  {
+   "fieldname": "range_max",
+   "fieldtype": "Float",
+   "label": "Range To",
+   "precision": "4"
+  },
+  {
+   "fieldname": "resolution",
+   "fieldtype": "Float",
+   "label": "Resolution",
+   "precision": "5"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "calibration_section",
+   "fieldtype": "Section Break",
+   "label": "Calibration"
+  },
+  {
+   "fieldname": "calibration_interval_days",
+   "fieldtype": "Int",
+   "label": "Calibrate Every (days)",
+   "default": "365",
+   "reqd": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "Provider",
+   "options": "Internal\nExternal",
+   "default": "Internal"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Calibration Lab",
+   "options": "Supplier",
+   "depends_on": "eval:doc.provider=='External'"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_calibrated",
+   "fieldtype": "Date",
+   "label": "Last Calibrated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_due",
+   "fieldtype": "Date",
+   "label": "Next Due",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_result",
+   "fieldtype": "Select",
+   "label": "Last Result",
+   "options": "\nPass\nFail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_calibration",
+   "fieldtype": "Link",
+   "label": "Last Calibration",
+   "options": "QMS Calibration",
+   "read_only": 1
+  },
+  {
+   "fieldname": "points_section",
+   "fieldtype": "Section Break",
+   "label": "Check Points"
+  },
+  {
+   "fieldname": "reference_points",
+   "fieldtype": "Small Text",
+   "label": "Reference Points",
+   "description": "Reference values to check, one per line. They fill a new calibration."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tolerance",
+   "fieldtype": "Float",
+   "label": "Tolerance (±)",
+   "precision": "5"
+  },
+  {
+   "fieldname": "msa_section",
+   "fieldtype": "Section Break",
+   "label": "Measurement System Analysis"
+  },
+  {
+   "fieldname": "last_grr_pct",
+   "fieldtype": "Float",
+   "label": "Last Gauge R&R (%)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_study",
+   "fieldtype": "Link",
+   "label": "Last Study",
+   "options": "QMS Gauge Study",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Calibration",
+ "name": "QMS Gauge",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "gauge_name,gauge_type,calibration_status",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "gauge_name",
+ "track_changes": 1
+}
