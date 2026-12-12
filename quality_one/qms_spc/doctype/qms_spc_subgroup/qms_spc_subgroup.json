@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "chart",
+  "subgroup_time",
+  "inspection_lot",
+  "readings",
+  "chart_type",
+  "inspected",
+  "defectives",
+  "cb_1",
+  "n",
+  "mean",
+  "range_value",
+  "std_dev",
+  "moving_range",
+  "fraction_defective",
+  "excluded",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "chart",
+   "fieldtype": "Link",
+   "label": "Chart",
+   "options": "QMS SPC Chart",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "subgroup_time",
+   "fieldtype": "Datetime",
+   "label": "Subgroup Time",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_lot",
+   "fieldtype": "Link",
+   "label": "Inspection Lot",
+   "options": "QMS Inspection Lot",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Small Text",
+   "label": "Readings",
+   "description": "One reading per line (one value for I-MR charts).",
+   "depends_on": "eval:doc.chart_type!='p'"
+  },
+  {
+   "fieldname": "chart_type",
+   "fieldtype": "Data",
+   "label": "Chart Type",
+   "fetch_from": "chart.chart_type",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "inspected",
+   "fieldtype": "Int",
+   "label": "Units Inspected",
+   "depends_on": "eval:doc.chart_type=='p'"
+  },
+  {
+   "fieldname": "defectives",
+   "fieldtype": "Int",
+   "label": "Defective Units",
+   "depends_on": "eval:doc.chart_type=='p'"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "n",
+   "fieldtype": "Int",
+   "label": "Readings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mean",
+   "fieldtype": "Float",
+   "label": "Mean",
+   "precision": "4",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "range_value",
+   "fieldtype": "Float",
+   "label": "Range",
+   "precision": "4",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "std_dev",
+   "fieldtype": "Float",
+   "label": "Std Dev",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "moving_range",
+   "fieldtype": "Float",
+   "label": "Moving Range",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fraction_defective",
+   "fieldtype": "Float",
+   "label": "Fraction Defective",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "excluded",
+   "fieldtype": "Check",
+   "label": "Exclude from Limits",
+   "description": "An assignable cause was found and removed."
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS SPC",
+ "name": "QMS SPC Subgroup",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "subgroup_time",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
