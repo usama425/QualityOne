@@ -315,7 +315,7 @@ def on_submit(lot) -> None:
 			)
 			lot.db_set("quality_hold", name)
 	set_batch_status(lot.batch_no)
-	if not accepted and setting_int("auto_ncr", 1) and not lot.nonconformance:
+	if not accepted and setting_int("auto_ncr", 1) and not lot.nonconformance and not lot.reinspection_of:
 		from quality_one.utils.nonconformance import create_from_lot
 
 		lot.db_set("nonconformance", create_from_lot(lot))
