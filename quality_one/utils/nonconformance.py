@@ -126,8 +126,17 @@ def compute(ncr) -> None:
 	extra = sum(flt(r.cost) for r in ncr.dispositions if r.status != "Cancelled")
 	ncr.total_cost = flt(ncr.material_cost) + flt(ncr.labour_cost) + flt(ncr.other_cost) + extra
 	if not ncr.title:
-		first = (ncr.defects[0].defect_name or ncr.defects[0].defect_code) if ncr.defects else None
-		ncr.title = ": ".join(x for x in (ncr.item_name or ncr.item, first or _(ncr.source)) if x)[:140]
+		# fetched names are filled after validate on insert, so look them up
+		item = ncr.item_name or (frappe.get_cached_value("Item", ncr.item, "item_name") if ncr.item else None)
+		first = None
+		if ncr.defects:
+			d = ncr.defects[0]
+			first = (
+				d.defect_name
+				or frappe.get_cached_value("QMS Defect Code", d.defect_code, "defect_name")
+				or d.defect_code
+			)
+		ncr.title = ": ".join(x for x in (item or ncr.item, first or _(ncr.source)) if x)[:140]
 
 
 def valuation_rate(item: str | None, warehouse: str | None) -> float:

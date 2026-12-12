@@ -46,7 +46,6 @@ def send(recipients, subject: str, template: str, args: dict, reference=None, at
 		reference_doctype=reference[0] if reference else None,
 		reference_name=reference[1] if reference else None,
 		attachments=attachments,
-		delayed=not frappe.flags.in_test,
 	)
 
 
