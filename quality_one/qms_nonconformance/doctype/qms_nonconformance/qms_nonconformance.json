@@ -1,0 +1,490 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "source",
+  "severity",
+  "item",
+  "item_name",
+  "cb_1",
+  "status",
+  "reported_on",
+  "owner_user",
+  "qty_nonconforming",
+  "uom",
+  "company",
+  "currency",
+  "where_section",
+  "batch_no",
+  "warehouse",
+  "supplier",
+  "customer",
+  "cb_2",
+  "inspection_lot",
+  "customer_complaint",
+  "work_order",
+  "operation",
+  "reference_doctype",
+  "reference_name",
+  "description_section",
+  "description",
+  "defects",
+  "containment_section",
+  "containment",
+  "cb_3",
+  "containment_done",
+  "quality_hold",
+  "disposition_section",
+  "dispositions",
+  "mrb_required",
+  "cb_4",
+  "mrb_approved_by",
+  "mrb_approved_on",
+  "mrb_comment",
+  "cost_section",
+  "material_cost",
+  "labour_cost",
+  "cb_5",
+  "other_cost",
+  "total_cost",
+  "capa_section",
+  "capa_required",
+  "capa",
+  "scar",
+  "cb_6",
+  "repeat_count",
+  "closed_on",
+  "closed_by",
+  "closure_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "NCR-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "NCR-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Incoming Inspection\nIn-Process Inspection\nFinal Inspection\nOutgoing Inspection\nCustomer Complaint\nSupplier\nInternal\nCalibration\nSPC Signal\nAudit",
+   "default": "Internal",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "Critical\nMajor\nMinor",
+   "default": "Major",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "fetch_from": "item.item_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nUnder Review\nDisposition Approved\nClosed\nCancelled",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reported_on",
+   "fieldtype": "Date",
+   "label": "Reported On",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "NCR Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "qty_nonconforming",
+   "fieldtype": "Float",
+   "label": "Nonconforming Quantity"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "hidden": 1,
+   "fetch_from": "company.default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "where_section",
+   "fieldtype": "Section Break",
+   "label": "Where It Was Found"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "description": "Where the nonconforming stock is now; stock dispositions take it from here."
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inspection_lot",
+   "fieldtype": "Link",
+   "label": "Inspection Lot",
+   "options": "QMS Inspection Lot"
+  },
+  {
+   "fieldname": "customer_complaint",
+   "fieldtype": "Link",
+   "label": "Customer Complaint",
+   "options": "QMS Customer Complaint"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Work Order",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "label": "Operation",
+   "options": "Operation"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Other Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Other Document",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "defects",
+   "fieldtype": "Table",
+   "label": "Defects",
+   "options": "QMS NCR Defect"
+  },
+  {
+   "fieldname": "containment_section",
+   "fieldtype": "Section Break",
+   "label": "Containment"
+  },
+  {
+   "fieldname": "containment",
+   "fieldtype": "Small Text",
+   "label": "Containment Actions"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "containment_done",
+   "fieldtype": "Check",
+   "label": "Containment Complete"
+  },
+  {
+   "fieldname": "quality_hold",
+   "fieldtype": "Link",
+   "label": "Quality Hold",
+   "options": "QMS Quality Hold",
+   "read_only": 1
+  },
+  {
+   "fieldname": "disposition_section",
+   "fieldtype": "Section Break",
+   "label": "Disposition (MRB)"
+  },
+  {
+   "fieldname": "dispositions",
+   "fieldtype": "Table",
+   "label": "Dispositions",
+   "options": "QMS NCR Disposition"
+  },
+  {
+   "fieldname": "mrb_required",
+   "fieldtype": "Check",
+   "label": "MRB Approval Needed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mrb_approved_by",
+   "fieldtype": "Link",
+   "label": "MRB Approved by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mrb_approved_on",
+   "fieldtype": "Datetime",
+   "label": "MRB Approved on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mrb_comment",
+   "fieldtype": "Small Text",
+   "label": "MRB Comment"
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "Cost of Poor Quality"
+  },
+  {
+   "fieldname": "material_cost",
+   "fieldtype": "Currency",
+   "label": "Material Cost",
+   "options": "currency",
+   "read_only": 1,
+   "description": "Scrapped quantity at valuation rate."
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost",
+   "options": "currency",
+   "description": "Sorting, rework and inspection time."
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_cost",
+   "fieldtype": "Currency",
+   "label": "Other Cost",
+   "options": "currency",
+   "description": "Freight, customer charges and the like."
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "capa_section",
+   "fieldtype": "Section Break",
+   "label": "Corrective Action"
+  },
+  {
+   "fieldname": "capa_required",
+   "fieldtype": "Check",
+   "label": "CAPA Required"
+  },
+  {
+   "fieldname": "capa",
+   "fieldtype": "Link",
+   "label": "CAPA",
+   "options": "QMS CAPA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scar",
+   "fieldtype": "Link",
+   "label": "SCAR",
+   "options": "QMS Supplier Corrective Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "repeat_count",
+   "fieldtype": "Int",
+   "label": "Similar NCRs in the Window",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_by",
+   "fieldtype": "Link",
+   "label": "Closed By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_note",
+   "fieldtype": "Small Text",
+   "label": "Closure Note"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Nonconformance",
+ "name": "QMS Nonconformance",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "title,item,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
