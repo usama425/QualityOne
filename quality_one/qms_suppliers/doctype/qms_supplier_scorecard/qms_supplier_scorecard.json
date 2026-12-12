@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "supplier",
+  "supplier_name",
+  "period",
+  "cb_1",
+  "grade",
+  "score",
+  "computed_on",
+  "metrics_section",
+  "lots_inspected",
+  "lots_accepted",
+  "lot_acceptance",
+  "cb_2",
+  "received_qty",
+  "rejected_qty",
+  "ppm",
+  "cb_3",
+  "ncr_count",
+  "scars_issued",
+  "scars_on_time",
+  "responsiveness"
+ ],
+ "fields": [
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "label": "Supplier Name",
+   "fetch_from": "supplier.supplier_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Date",
+   "label": "Month",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Select",
+   "label": "Grade",
+   "options": "A\nB\nC\nD",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "label": "Score",
+   "precision": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "computed_on",
+   "fieldtype": "Datetime",
+   "label": "Computed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "metrics_section",
+   "fieldtype": "Section Break",
+   "label": "Metrics"
+  },
+  {
+   "fieldname": "lots_inspected",
+   "fieldtype": "Int",
+   "label": "Lots Inspected"
+  },
+  {
+   "fieldname": "lots_accepted",
+   "fieldtype": "Int",
+   "label": "Lots Accepted"
+  },
+  {
+   "fieldname": "lot_acceptance",
+   "fieldtype": "Percent",
+   "label": "Lot Acceptance"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received Quantity"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected Quantity"
+  },
+  {
+   "fieldname": "ppm",
+   "fieldtype": "Float",
+   "label": "PPM",
+   "precision": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ncr_count",
+   "fieldtype": "Int",
+   "label": "NCRs"
+  },
+  {
+   "fieldname": "scars_issued",
+   "fieldtype": "Int",
+   "label": "SCARs Due"
+  },
+  {
+   "fieldname": "scars_on_time",
+   "fieldtype": "Int",
+   "label": "SCARs Answered on Time"
+  },
+  {
+   "fieldname": "responsiveness",
+   "fieldtype": "Percent",
+   "label": "SCAR Responsiveness"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Suppliers",
+ "name": "QMS Supplier Scorecard",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "period",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "supplier_name",
+ "track_changes": 1
+}
