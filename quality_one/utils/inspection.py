@@ -279,6 +279,21 @@ def evaluate(lot) -> None:
 
 
 def hold_on_insert(lot) -> None:
+	previous = (
+		frappe.db.get_value("QMS Inspection Lot", lot.amended_from, "quality_hold")
+		if lot.amended_from
+		else None
+	)
+	if previous and frappe.db.exists("QMS Quality Hold", previous):
+		# an amended lot takes over the hold of the lot it replaces
+		frappe.db.set_value(
+			"QMS Quality Hold",
+			previous,
+			{"reference_doctype": lot.doctype, "reference_name": lot.name, "status": "Active"},
+		)
+		lot.db_set("quality_hold", previous, update_modified=False)
+		set_batch_status(lot.batch_no)
+		return
 	plan = frappe.get_cached_doc("QMS Inspection Plan", lot.inspection_plan)
 	if plan.hold_until_accepted and lot.stage in ("Incoming", "Final") and lot.warehouse:
 		name = create_hold(
