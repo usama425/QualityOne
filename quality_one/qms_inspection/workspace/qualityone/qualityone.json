@@ -1,0 +1,499 @@
+{
+ "charts": [
+  {
+   "chart_name": "QMS Lots Decided",
+   "label": "Lots Decided"
+  },
+  {
+   "chart_name": "QMS Lots by Status",
+   "label": "Lots by Status"
+  },
+  {
+   "chart_name": "QMS NCRs by Source",
+   "label": "NCRs by Source"
+  },
+  {
+   "chart_name": "QMS Cost of Poor Quality",
+   "label": "Cost of Poor Quality"
+  }
+ ],
+ "content": "[{\"id\": \"qow0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quality Today</b></span>\", \"col\": 12}}, {\"id\": \"qow0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Lots to Inspect\", \"col\": 4}}, {\"id\": \"qow0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Active Holds\", \"col\": 4}}, {\"id\": \"qow0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Open NCRs\", \"col\": 4}}, {\"id\": \"qow0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Open CAPAs\", \"col\": 4}}, {\"id\": \"qow0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Gauges Overdue\", \"col\": 4}}, {\"id\": \"qow0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"QMS Open SPC Signals\", \"col\": 4}}, {\"id\": \"qow0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"qow0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quality Cockpit\", \"col\": 3}}, {\"id\": \"qow0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Station\", \"col\": 3}}, {\"id\": \"qow0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inspection Lots\", \"col\": 3}}, {\"id\": \"qow0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Nonconformances\", \"col\": 3}}, {\"id\": \"qow0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CAPA\", \"col\": 3}}, {\"id\": \"qow0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gauges\", \"col\": 3}}, {\"id\": \"qow0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"qow0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"QMS Lots Decided\", \"col\": 6}}, {\"id\": \"qow0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"QMS Lots by Status\", \"col\": 6}}, {\"id\": \"qow0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"QMS NCRs by Source\", \"col\": 6}}, {\"id\": \"qow0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"QMS Cost of Poor Quality\", \"col\": 6}}, {\"id\": \"qow0000019\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"qow0000020\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports and Masters</b></span>\", \"col\": 12}}, {\"id\": \"qow0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Inspection\", \"col\": 4}}, {\"id\": \"qow0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"SPC\", \"col\": 4}}, {\"id\": \"qow0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Nonconformance\", \"col\": 4}}, {\"id\": \"qow0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"CAPA and Risk\", \"col\": 4}}, {\"id\": \"qow0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Suppliers\", \"col\": 4}}, {\"id\": \"qow0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Calibration\", \"col\": 4}}, {\"id\": \"qow0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"qow0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-12 18:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "quality",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "QualityOne",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inspection",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inspection Lot",
+   "link_count": 0,
+   "link_to": "QMS Inspection Lot",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality Hold",
+   "link_count": 0,
+   "link_to": "QMS Quality Hold",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sampling State",
+   "link_count": 0,
+   "link_to": "QMS Sampling State",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inspection Station",
+   "link_count": 0,
+   "link_to": "qms-inspection-station",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SPC",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SPC Chart",
+   "link_count": 0,
+   "link_to": "QMS SPC Chart",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SPC Subgroup",
+   "link_count": 0,
+   "link_to": "QMS SPC Subgroup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SPC Signal",
+   "link_count": 0,
+   "link_to": "QMS SPC Signal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Nonconformance",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Nonconformance",
+   "link_count": 0,
+   "link_to": "QMS Nonconformance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer Complaint",
+   "link_count": 0,
+   "link_to": "QMS Customer Complaint",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAPA and Risk",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CAPA",
+   "link_count": 0,
+   "link_to": "QMS CAPA",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "FMEA",
+   "link_count": 0,
+   "link_to": "QMS FMEA",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Suppliers",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approved Supplier",
+   "link_count": 0,
+   "link_to": "QMS Approved Supplier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier Corrective Action",
+   "link_count": 0,
+   "link_to": "QMS Supplier Corrective Action",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Supplier Scorecard",
+   "link_count": 0,
+   "link_to": "QMS Supplier Scorecard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Calibration",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gauge",
+   "link_count": 0,
+   "link_to": "QMS Gauge",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Calibration",
+   "link_count": 0,
+   "link_to": "QMS Calibration",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gauge Study",
+   "link_count": 0,
+   "link_to": "QMS Gauge Study",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "QualityOne Settings",
+   "link_count": 0,
+   "link_to": "QualityOne Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inspection Plan",
+   "link_count": 0,
+   "link_to": "QMS Inspection Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inspection Characteristic",
+   "link_count": 0,
+   "link_to": "QMS Inspection Characteristic",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Defect Code",
+   "link_count": 0,
+   "link_to": "QMS Defect Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lot Acceptance",
+   "link_count": 0,
+   "link_to": "QMS Lot Acceptance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Process Capability",
+   "link_count": 0,
+   "link_to": "QMS Process Capability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Defect Pareto",
+   "link_count": 0,
+   "link_to": "QMS Defect Pareto",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cost of Poor Quality",
+   "link_count": 0,
+   "link_to": "QMS Cost of Poor Quality",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "NCR Aging",
+   "link_count": 0,
+   "link_to": "QMS NCR Aging",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "CAPA Tracker",
+   "link_count": 0,
+   "link_to": "QMS CAPA Tracker",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Supplier Quality",
+   "link_count": 0,
+   "link_to": "QMS Supplier Quality",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Calibration Schedule",
+   "link_count": 0,
+   "link_to": "QMS Calibration Schedule",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Inspection",
+ "name": "QualityOne",
+ "number_cards": [
+  {
+   "label": "Lots to Inspect",
+   "number_card_name": "QMS Lots to Inspect"
+  },
+  {
+   "label": "Active Holds",
+   "number_card_name": "QMS Active Holds"
+  },
+  {
+   "label": "Open NCRs",
+   "number_card_name": "QMS Open NCRs"
+  },
+  {
+   "label": "Open CAPAs",
+   "number_card_name": "QMS Open CAPAs"
+  },
+  {
+   "label": "Gauges Overdue",
+   "number_card_name": "QMS Gauges Overdue"
+  },
+  {
+   "label": "Open SPC Signals",
+   "number_card_name": "QMS Open SPC Signals"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "QMS Manager"
+  },
+  {
+   "role": "QMS Engineer"
+  },
+  {
+   "role": "QMS Inspector"
+  },
+  {
+   "role": "QMS Auditor"
+  }
+ ],
+ "sequence_id": 25.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Quality Cockpit",
+   "link_to": "qms-cockpit",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Inspection Station",
+   "link_to": "qms-inspection-station",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Inspection Lots",
+   "link_to": "QMS Inspection Lot",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Nonconformances",
+   "link_to": "QMS Nonconformance",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "CAPA",
+   "link_to": "QMS CAPA",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Gauges",
+   "link_to": "QMS Gauge",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "QualityOne"
+}
