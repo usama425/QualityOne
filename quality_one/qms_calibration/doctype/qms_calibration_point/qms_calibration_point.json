@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_value",
+  "tolerance",
+  "as_found",
+  "as_found_error",
+  "as_found_ok",
+  "adjusted",
+  "as_left",
+  "as_left_error",
+  "as_left_ok",
+  "uncertainty",
+  "tur"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_value",
+   "fieldtype": "Float",
+   "label": "Reference Value",
+   "precision": "5",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "tolerance",
+   "fieldtype": "Float",
+   "label": "Tolerance (±)",
+   "precision": "5",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "as_found",
+   "fieldtype": "Float",
+   "label": "As Found",
+   "precision": "5",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "as_found_error",
+   "fieldtype": "Float",
+   "label": "As Found Error",
+   "precision": "5",
+   "read_only": 1
+  },
+  {
+   "fieldname": "as_found_ok",
+   "fieldtype": "Check",
+   "label": "As Found OK",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "adjusted",
+   "fieldtype": "Check",
+   "label": "Adjusted",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "as_left",
+   "fieldtype": "Float",
+   "label": "As Left",
+   "precision": "5",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Empty when not adjusted: the as-found value is used."
+  },
+  {
+   "fieldname": "as_left_error",
+   "fieldtype": "Float",
+   "label": "As Left Error",
+   "precision": "5",
+   "read_only": 1
+  },
+  {
+   "fieldname": "as_left_ok",
+   "fieldtype": "Check",
+   "label": "As Left OK",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "uncertainty",
+   "fieldtype": "Float",
+   "label": "Uncertainty (±)",
+   "precision": "5"
+  },
+  {
+   "fieldname": "tur",
+   "fieldtype": "Float",
+   "label": "TUR",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS Calibration",
+ "name": "QMS Calibration Point",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
