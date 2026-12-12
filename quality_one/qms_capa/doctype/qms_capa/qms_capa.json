@@ -1,0 +1,475 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "capa_type",
+  "source",
+  "priority",
+  "cb_1",
+  "status",
+  "discipline",
+  "owner_user",
+  "target_date",
+  "links_section",
+  "nonconformance",
+  "customer_complaint",
+  "scar",
+  "spc_signal",
+  "cb_2",
+  "item",
+  "defect_code",
+  "supplier",
+  "customer",
+  "d1_tab",
+  "team",
+  "problem_section",
+  "problem_statement",
+  "what_happened",
+  "where_found",
+  "cb_3",
+  "when_found",
+  "who_found",
+  "how_detected",
+  "how_many",
+  "containment_section",
+  "containment",
+  "containment_verified",
+  "d4_tab",
+  "whys",
+  "causes",
+  "root_cause",
+  "escape_point",
+  "d5_tab",
+  "actions",
+  "prevention_section",
+  "prevention",
+  "fmea",
+  "cb_4",
+  "documents_updated",
+  "d8_tab",
+  "implemented_on",
+  "effectiveness_due",
+  "effectiveness_method",
+  "cb_5",
+  "effectiveness_result",
+  "recurrence_count",
+  "verified_by",
+  "verified_on",
+  "closure_section",
+  "closed_on",
+  "closure_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CAPA-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "CAPA-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "capa_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Corrective\nPreventive",
+   "default": "Corrective",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Nonconformance\nCustomer Complaint\nSupplier Corrective Action\nSPC Signal\nAudit\nManagement Review\nRisk Assessment\nOther",
+   "default": "Nonconformance",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "High\nMedium\nLow",
+   "default": "Medium",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nContainment\nRoot Cause\nAction Plan\nImplementation\nVerification\nClosed\nCancelled",
+   "default": "Open",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "discipline",
+   "fieldtype": "Data",
+   "label": "8D Step",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "CAPA Owner",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Linked Records"
+  },
+  {
+   "fieldname": "nonconformance",
+   "fieldtype": "Link",
+   "label": "Nonconformance",
+   "options": "QMS Nonconformance"
+  },
+  {
+   "fieldname": "customer_complaint",
+   "fieldtype": "Link",
+   "label": "Customer Complaint",
+   "options": "QMS Customer Complaint"
+  },
+  {
+   "fieldname": "scar",
+   "fieldtype": "Link",
+   "label": "SCAR",
+   "options": "QMS Supplier Corrective Action"
+  },
+  {
+   "fieldname": "spc_signal",
+   "fieldtype": "Link",
+   "label": "SPC Signal",
+   "options": "QMS SPC Signal"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "defect_code",
+   "fieldtype": "Link",
+   "label": "Defect Code",
+   "options": "QMS Defect Code",
+   "description": "Used to look for recurrences after the actions are done."
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "d1_tab",
+   "fieldtype": "Tab Break",
+   "label": "D1-D3 Team and Problem"
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "D1 Team",
+   "options": "QMS CAPA Team Member"
+  },
+  {
+   "fieldname": "problem_section",
+   "fieldtype": "Section Break",
+   "label": "D2 Problem Description"
+  },
+  {
+   "fieldname": "problem_statement",
+   "fieldtype": "Small Text",
+   "label": "Problem Statement"
+  },
+  {
+   "fieldname": "what_happened",
+   "fieldtype": "Small Text",
+   "label": "What"
+  },
+  {
+   "fieldname": "where_found",
+   "fieldtype": "Data",
+   "label": "Where"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "when_found",
+   "fieldtype": "Date",
+   "label": "When"
+  },
+  {
+   "fieldname": "who_found",
+   "fieldtype": "Data",
+   "label": "Who Found It"
+  },
+  {
+   "fieldname": "how_detected",
+   "fieldtype": "Data",
+   "label": "How It Was Detected"
+  },
+  {
+   "fieldname": "how_many",
+   "fieldtype": "Data",
+   "label": "How Many"
+  },
+  {
+   "fieldname": "containment_section",
+   "fieldtype": "Section Break",
+   "label": "D3 Containment"
+  },
+  {
+   "fieldname": "containment",
+   "fieldtype": "Small Text",
+   "label": "Containment Actions"
+  },
+  {
+   "fieldname": "containment_verified",
+   "fieldtype": "Check",
+   "label": "Containment Verified"
+  },
+  {
+   "fieldname": "d4_tab",
+   "fieldtype": "Tab Break",
+   "label": "D4 Root Cause"
+  },
+  {
+   "fieldname": "whys",
+   "fieldtype": "Table",
+   "label": "5 Whys",
+   "options": "QMS CAPA Why"
+  },
+  {
+   "fieldname": "causes",
+   "fieldtype": "Table",
+   "label": "Fishbone (6M)",
+   "options": "QMS CAPA Cause"
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause Statement"
+  },
+  {
+   "fieldname": "escape_point",
+   "fieldtype": "Small Text",
+   "label": "Why It Was Not Detected"
+  },
+  {
+   "fieldname": "d5_tab",
+   "fieldtype": "Tab Break",
+   "label": "D5-D7 Actions"
+  },
+  {
+   "fieldname": "actions",
+   "fieldtype": "Table",
+   "label": "D5-D6 Actions",
+   "options": "QMS CAPA Action"
+  },
+  {
+   "fieldname": "prevention_section",
+   "fieldtype": "Section Break",
+   "label": "D7 Prevent Recurrence"
+  },
+  {
+   "fieldname": "prevention",
+   "fieldtype": "Small Text",
+   "label": "Systemic Prevention"
+  },
+  {
+   "fieldname": "fmea",
+   "fieldtype": "Link",
+   "label": "FMEA Updated",
+   "options": "QMS FMEA"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "documents_updated",
+   "fieldtype": "Small Text",
+   "label": "Documents Updated"
+  },
+  {
+   "fieldname": "d8_tab",
+   "fieldtype": "Tab Break",
+   "label": "D8 Verification and Closure"
+  },
+  {
+   "fieldname": "implemented_on",
+   "fieldtype": "Date",
+   "label": "Implemented On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "effectiveness_due",
+   "fieldtype": "Date",
+   "label": "Effectiveness Due"
+  },
+  {
+   "fieldname": "effectiveness_method",
+   "fieldtype": "Small Text",
+   "label": "How Effectiveness Is Checked"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effectiveness_result",
+   "fieldtype": "Select",
+   "label": "Effectiveness Result",
+   "options": "\nEffective\nNot Effective"
+  },
+  {
+   "fieldname": "recurrence_count",
+   "fieldtype": "Int",
+   "label": "Recurrences since Implementation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Date",
+   "label": "Verified On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_section",
+   "fieldtype": "Section Break",
+   "label": "Closure"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "closure_note",
+   "fieldtype": "Small Text",
+   "label": "Lessons Learned and Team Recognition"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QMS CAPA",
+ "name": "QMS CAPA",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QMS Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "QMS Inspector",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "QMS Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "title,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
