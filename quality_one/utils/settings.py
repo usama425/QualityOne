@@ -66,7 +66,9 @@ def form_url(doctype: str, name: str, full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("qualityone-settings"), _("QualityOne Settings"))
+	url = desk_url("qualityone-settings")
+	label = _("QualityOne Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def brand_name() -> str:
