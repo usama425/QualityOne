@@ -16,9 +16,8 @@ class QMSCAPA(Document):
 			self.status == "Closed"
 			and self.get_doc_before_save()
 			and self.get_doc_before_save().status != "Closed"
-		):
-			if self.flags.closing is not True:
-				frappe.throw(_("Use Close to close the CAPA."))
+		) and self.flags.closing is not True:
+			frappe.throw(_("Use Close to close the CAPA."))
 		capa.refresh(self)
 
 	def on_update(self):

@@ -255,9 +255,8 @@ def run_rules(
 				sum(1 for w in window if w < -1) >= 4 and z[i] < -1
 			):
 				flag(i, 6)
-		if 7 in enabled and i >= 14:
-			if all(abs(w) < 1 for w in z[i - 14 : i + 1]):
-				flag(i, 7)
+		if 7 in enabled and i >= 14 and all(abs(w) < 1 for w in z[i - 14 : i + 1]):
+			flag(i, 7)
 		if 8 in enabled and i >= 7:
 			window = z[i - 7 : i + 1]
 			if all(abs(w) > 1 for w in window) and any(w > 0 for w in window) and any(w < 0 for w in window):
