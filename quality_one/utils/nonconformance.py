@@ -88,7 +88,7 @@ def create_from_signal(signal) -> str:
 			"reference_doctype": "QMS SPC Signal",
 			"reference_name": signal.name,
 			"company": setting("company") or frappe.defaults.get_global_default("company"),
-			"description": "<p>{0}</p>".format(
+			"description": "<p>{}</p>".format(
 				escape_html(_("SPC chart {0}: {1}").format(chart.name, signal.rule_text or ""))
 			),
 		}
