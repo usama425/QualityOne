@@ -163,7 +163,7 @@ def raise_impact_ncr(cal) -> str:
 			"reference_doctype": cal.doctype,
 			"reference_name": cal.name,
 			"company": setting("company") or frappe.defaults.get_global_default("company"),
-			"description": "<p>{0}</p><ul>{1}</ul>".format(
+			"description": "<p>{}</p><ul>{}</ul>".format(
 				escape_html(
 					_(
 						"Gauge {0} was out of tolerance as found on {1}. These inspections used it since {2}:"
