@@ -28,7 +28,7 @@ def create_capa(
 	**links,
 ) -> str:
 	owner = owner or frappe.session.user
-	if owner in ("Guest",):
+	if owner == "Guest":
 		owner = "Administrator"
 	doc = frappe.get_doc(
 		{

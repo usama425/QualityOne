@@ -180,7 +180,7 @@ def prob_accept(n: int, ac: int, p: float) -> float:
 		return 1.0
 	if p >= 1:
 		return 1.0 if ac >= n else 0.0
-	return min(1.0, sum(comb(n, k) * p**k * (1 - p) ** (n - k) for k in range(0, min(ac, n) + 1)))
+	return min(1.0, sum(comb(n, k) * p**k * (1 - p) ** (n - k) for k in range(min(ac, n) + 1)))
 
 
 def prob_accept_hypergeometric(lot: int, n: int, ac: int, defectives: int) -> float:
@@ -188,7 +188,7 @@ def prob_accept_hypergeometric(lot: int, n: int, ac: int, defectives: int) -> fl
 	n = min(n, lot)
 	total = comb(lot, n)
 	return (
-		sum(comb(defectives, k) * comb(lot - defectives, n - k) for k in range(0, min(ac, defectives, n) + 1))
+		sum(comb(defectives, k) * comb(lot - defectives, n - k) for k in range(min(ac, defectives, n) + 1))
 		/ total
 	)
 
