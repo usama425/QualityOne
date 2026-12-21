@@ -154,18 +154,17 @@ def check_stock_doc(doc, method=None):
 	holds = active_holds([row.item_code for row, _w in rows])
 	if not holds:
 		return
-	blocked = []
-	for row, warehouse in rows:
-		for hold in matching_holds(holds, row.item_code, row_batches(row), warehouse):
-			blocked.append(
-				_("Row {0}: {1}{2} is on quality hold {3} ({4})").format(
-					row.idx,
-					row.item_code,
-					f" / {hold.batch_no}" if hold.batch_no else "",
-					hold.name,
-					_(hold.reason),
-				)
-			)
+	blocked = [
+		_("Row {0}: {1}{2} is on quality hold {3} ({4})").format(
+			row.idx,
+			row.item_code,
+			f" / {hold.batch_no}" if hold.batch_no else "",
+			hold.name,
+			_(hold.reason),
+		)
+		for row, warehouse in rows
+		for hold in matching_holds(holds, row.item_code, row_batches(row), warehouse)
+	]
 	if blocked:
 		frappe.throw(
 			"<br>".join(blocked) + "<br><br>" + _("Release the hold or finish the nonconformance first."),
